@@ -15,3 +15,4 @@ ignore:
   - AGENTS.md
   - CLAUDE.md
   - RELEASE_NOTES.md
+  - media

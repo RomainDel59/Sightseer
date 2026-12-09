@@ -1,3 +1,5 @@
+<p align="center"><img src="media/logo-400.png" alt="Sightseer logo" width="200"></p>
+
 # Sightseer
 
 *Keep the road, not just the loot.*
