@@ -1,0 +1,5 @@
+<Bindings>
+    <Binding name="SIGHTSEER_SHOT" header="SIGHTSEER" category="ADDONS">
+        Sightseer_TakeShot()
+    </Binding>
+</Bindings>

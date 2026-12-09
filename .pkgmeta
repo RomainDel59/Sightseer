@@ -1,0 +1,18 @@
+package-as: Sightseer
+
+# The release notes written by the release workflow replace the changelog of commits,
+# and stay out of the package
+manual-changelog:
+  filename: RELEASE_NOTES.md
+  markup-type: markdown
+
+ignore:
+  - README.md
+  - CONTRIBUTING.md
+  - CURSEFORGE.md
+  - deploy.sh
+  - .env.example
+  - AGENTS.md
+  - CLAUDE.md
+  - RELEASE_NOTES.md
+  - media
