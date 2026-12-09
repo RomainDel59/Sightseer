@@ -28,7 +28,7 @@ jobs:
         run: |
           last=$(git tag --list 'v*' --sort=-v:refname | head -n 1)
           if [ -z "$last" ]; then
-            next=0.1.0
+            next=1.0.0
           else
             IFS=. read -r major minor patch <<< "${last#v}"
             if [[ " $LABELS " == *" major "* ]]; then
