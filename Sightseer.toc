@@ -9,6 +9,7 @@
 ## IconTexture: Interface\Icons\INV_Misc_Spyglass_03
 ## SavedVariables: SightseerDB
 ## X-License: GPL-3.0-or-later
+## X-Curse-Project-ID: 1863914
 
 Locales\enUS.lua
 Locales\frFR.lua

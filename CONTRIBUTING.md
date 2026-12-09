@@ -16,7 +16,7 @@ Sightseer speaks English by default and ships with French. To add a language, co
 
 ## Releases
 
-Every pull request merged into `master` publishes a release on GitHub and on CurseForge; pushing directly to `master` publishes nothing. The CurseForge upload uses the `CF_API_TOKEN` secret of the repository and the project ID given by `X-Curse-Project-ID` in `Sightseer.toc`, to be added once the CurseForge project exists.
+Every pull request merged into `master` publishes a release on GitHub and on CurseForge; pushing directly to `master` publishes nothing. The CurseForge upload uses the `CF_API_TOKEN` secret of the repository and the project ID given by `X-Curse-Project-ID` in `Sightseer.toc`.
 
 - **Version**: computed from the last tag. Label the pull request `major` or `minor` to choose the bump; without a label, it is a patch. The version in `Sightseer.toc` is filled in when packaging, so it is never edited by hand.
 - **CurseForge description**: `CURSEFORGE.md`, updated in the same pull request as any change players would notice. Releases do not publish it: when a merged pull request changed it, the workflow leaves a reminder on the pull request to paste it in the project's *Description* tab.
