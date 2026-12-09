@@ -91,8 +91,13 @@ function ns.Place()
     return place
 end
 
+-- The player's character, as "Name-Realm"; some servers give no realm name,
+-- and the character is then named alone.
 function ns.Character()
-    return ("%s-%s"):format(UnitName("player"), GetRealmName())
+    local name = UnitName("player")
+    local realm = GetRealmName()
+    if realm and realm ~= "" then return ("%s-%s"):format(name, realm) end
+    return name
 end
 
 -- The creature ID of a unit, from its GUID ("Creature-0-...-<id>-<spawn>").
@@ -135,6 +140,12 @@ ns.On("ADDON_LOADED", function(name)
     if name ~= addonName then return end
     SightseerDB = SightseerDB or {}
     ApplyDefaults(SightseerDB, DEFAULTS)
+    -- Records made on a server without realm name ended with a lone "-"
+    for _, list in ipairs({ SightseerDB.shots, SightseerDB.texts }) do
+        for _, entry in ipairs(list) do
+            if type(entry.character) == "string" then entry.character = entry.character:gsub("%-$", "") end
+        end
+    end
     ns.db = SightseerDB
     if ns.BuildOptions then ns.BuildOptions() end
 end)
