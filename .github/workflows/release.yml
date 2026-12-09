@@ -1,0 +1,83 @@
+name: Release
+
+# Each pull request merged into master publishes a release.
+# Its version comes from the pull request labels, its notes from the pull request description.
+on:
+  pull_request:
+    types: [closed]
+    branches: [master]
+
+permissions:
+  contents: write
+  pull-requests: write   # to leave the CurseForge description reminder on the pull request
+
+jobs:
+  release:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+          fetch-depth: 0
+
+      - name: Compute version
+        id: version
+        env:
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ' ') }}
+        run: |
+          last=$(git tag --list 'v*' --sort=-v:refname | head -n 1)
+          if [ -z "$last" ]; then
+            next=0.1.0
+          else
+            IFS=. read -r major minor patch <<< "${last#v}"
+            if [[ " $LABELS " == *" major "* ]]; then
+              next="$((major + 1)).0.0"
+            elif [[ " $LABELS " == *" minor "* ]]; then
+              next="$major.$((minor + 1)).0"
+            else
+              next="$major.$minor.$((patch + 1))"
+            fi
+          fi
+          echo "tag=v$next" >> "$GITHUB_OUTPUT"
+
+      - name: Tag the merge commit
+        run: git tag "${{ steps.version.outputs.tag }}"
+
+      - name: Write the release notes
+        env:
+          NOTES: ${{ github.event.pull_request.body }}
+        run: printf '%s\n' "${NOTES:-Maintenance release.}" > RELEASE_NOTES.md
+
+      # Uploads the package to CurseForge only: the packager is given no other token,
+      # and the GitHub release is published by the next step.
+      - name: Build the package and upload it to CurseForge
+        uses: BigWigsMods/packager@v2
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+          SHA: ${{ github.event.pull_request.merge_commit_sha }}
+        run: |
+          gh release create "$TAG" .release/*.zip \
+            --target "$SHA" \
+            --title "$TAG" \
+            --notes-file RELEASE_NOTES.md
+
+      # CurseForge offers no API for the project description: when the pull request
+      # changed CURSEFORGE.md, the maintainers are reminded to paste it by hand.
+      - name: Remind to update the CurseForge description
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          if git diff --quiet HEAD^ HEAD -- CURSEFORGE.md; then exit 0; fi
+          message="$TAG changed CURSEFORGE.md: paste it in the Description tab of the CurseForge project, which releases do not update."
+          echo "::warning title=CurseForge description::$message"
+          echo "### CurseForge description" >> "$GITHUB_STEP_SUMMARY"
+          echo "$message" >> "$GITHUB_STEP_SUMMARY"
+          gh pr comment "$PR" --body "$message"

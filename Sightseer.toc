@@ -1,0 +1,23 @@
+## Interface: 16001
+## Title: Sightseer
+## Notes: Keeps a travel record while you play: a clean screenshot of each new place and creature, and every word the characters you meet say to you.
+## Notes-frFR: Tient un carnet de voyage pendant que vous jouez : une capture sans interface de chaque lieu et créature découverts, et chaque parole que vous adressent les personnages rencontrés.
+## Author: RomainDel
+## Version: @project-version@
+## Category: Roleplay
+## Category-frFR: Jeu de rôle
+## IconTexture: Interface\Icons\INV_Misc_Spyglass_03
+## SavedVariables: SightseerDB
+## X-License: GPL-3.0-or-later
+
+Locales\enUS.lua
+Locales\frFR.lua
+
+Core.lua
+Camera.lua
+Places.lua
+Creatures.lua
+Words.lua
+Options.lua
+Commands.lua
+Bindings.lua
