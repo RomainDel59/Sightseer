@@ -14,6 +14,8 @@ local DEFAULTS = {
     words = true,             -- record what characters say to the player
     wordsShot = true,         -- a screenshot when a new text is shown in a dialogue window
     speech = true,            -- also record what characters say aloud nearby
+    allies = true,            -- record the players met, and the game's lists of them
+    chats = true,             -- record the exchanges with other players
     hideInterface = true,     -- hide the interface for screenshots of places and creatures
     combatShots = false,      -- take screenshots in combat, interface shown
     interval = 5,             -- seconds between two automatic screenshots
@@ -23,6 +25,9 @@ local DEFAULTS = {
     shots = {},               -- one entry per screenshot taken
     texts = {},               -- one entry per text recorded
     textKeys = {},            -- text fingerprint -> true, to record each text once
+    players = {},             -- GUID -> what is known of a player met
+    accounts = {},            -- BattleTag -> a Battle.net friend and their characters
+    exchanges = {},           -- one entry per message exchanged with players
 }
 
 -- Fills in every missing key of `target` from `defaults`, recursively, without

@@ -12,7 +12,8 @@ end
 -- What Sightseer has kept so far, in one line.
 function ns.Summary()
     local db = ns.db
-    return L.SUMMARY:format(#db.shots, #db.texts, Count(db.seen.places), Count(db.seen.creatures))
+    return L.SUMMARY:format(#db.shots, #db.texts, #db.exchanges, Count(db.seen.places), Count(db.seen.creatures),
+        Count(db.players))
 end
 
 -- A clean screenshot on demand, outside the automatic ones.

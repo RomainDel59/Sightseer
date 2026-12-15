@@ -99,8 +99,12 @@ function ns.BuildOptions()
     CheckBox(panel, "wordsShot", L.WORDS_SHOT, L.WORDS_SHOT_TIP, 24, -356)
     CheckBox(panel, "speech", L.SPEECH, L.SPEECH_TIP, 24, -384)
 
+    Heading(panel, L.HEADING_PLAYERS, -424)
+    CheckBox(panel, "allies", L.ALLIES, L.ALLIES_TIP, 24, -444)
+    CheckBox(panel, "chats", L.CHATS, L.CHATS_TIP, 24, -472)
+
     local footer = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
-    footer:SetPoint("TOPLEFT", 16, -428)
+    footer:SetPoint("TOPLEFT", 16, -516)
     footer:SetWidth(620)
     footer:SetJustifyH("LEFT")
     refreshers[#refreshers + 1] = function() footer:SetText(ns.Summary() .. "\n\n" .. L.OPTIONS_FOOTER) end

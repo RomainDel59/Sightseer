@@ -19,6 +19,8 @@ Camera.lua
 Places.lua
 Creatures.lua
 Words.lua
+Players.lua
+Chats.lua
 Options.lua
 Commands.lua
 Bindings.lua
