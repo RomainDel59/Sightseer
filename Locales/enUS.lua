@@ -34,9 +34,15 @@ L.WORDS_SHOT_TIP = "A screenshot of the dialogue window, interface shown, the fi
 L.SPEECH = "Also what they say aloud"
 L.SPEECH_TIP = "Also record what characters say, yell, whisper or do near you."
 
-L.OPTIONS_FOOTER = "Screenshots are saved by the game in its Screenshots folder. Sightseer's record, with the place and subject of each screenshot and every text, is in WTF/Account/<account>/SavedVariables/Sightseer.lua, written when you log out or type /reload. Type /sightseer help for the commands."
+L.HEADING_PLAYERS = "Players"
+L.ALLIES = "Record the players you meet"
+L.ALLIES_TIP = "Each player in your group, targeted or talking with you: when and where you met them first and last, their class, race, level and guild. Also keeps the recent allies of the social window with their interactions, your friends and your Battle.net friends."
+L.CHATS = "Record your exchanges with players"
+L.CHATS_TIP = "What you and other players say nearby, in your group, raid or instance, and in private, word for word, with the place and the time. Public channels and the guild are left out."
 
-L.SUMMARY = "%d screenshots, %d texts, %d places and %d creatures seen."
+L.OPTIONS_FOOTER = "Screenshots are saved by the game in its Screenshots folder. Sightseer's record, with the place and subject of each screenshot, every text, the players met and your exchanges with them, is in WTF/Account/<account>/SavedVariables/Sightseer.lua, written when you log out or type /reload. Type /sightseer help for the commands."
+
+L.SUMMARY = "%d screenshots, %d texts, %d messages; %d places, %d creatures and %d players met."
 
 -- Commands
 L.HELP = "Commands: /sightseer (options), /sightseer shot (a screenshot without interface), /sightseer status, /sightseer on | off, /sightseer forget places | creatures | all (take them again), /sightseer debug."

@@ -33,9 +33,15 @@ L.WORDS_SHOT_TIP = "Une capture de la fenêtre de dialogue, interface visible, l
 L.SPEECH = "Aussi ce qu'ils disent à voix haute"
 L.SPEECH_TIP = "Recopier aussi ce que les personnages disent, crient, chuchotent ou font près de vous."
 
-L.OPTIONS_FOOTER = "Les captures sont enregistrées par le jeu dans son dossier Screenshots. Le relevé de Sightseer, avec le lieu et le sujet de chaque capture et chaque texte, est dans WTF/Account/<compte>/SavedVariables/Sightseer.lua, écrit quand vous vous déconnectez ou tapez /reload. Tapez /sightseer help pour les commandes."
+L.HEADING_PLAYERS = "Joueurs"
+L.ALLIES = "Garder trace des joueurs rencontrés"
+L.ALLIES_TIP = "Chaque joueur de votre groupe, ciblé ou qui vous parle : quand et où vous l'avez rencontré la première et la dernière fois, sa classe, sa race, son niveau et sa guilde. Garde aussi les alliés récents du menu social avec leurs interactions, vos amis et vos amis Battle.net."
+L.CHATS = "Recopier vos échanges avec les joueurs"
+L.CHATS_TIP = "Ce que vous et les autres joueurs dites à proximité, en groupe, en raid ou en instance, et en privé, mot pour mot, avec le lieu et l'heure. Les canaux publics et la guilde sont laissés de côté."
 
-L.SUMMARY = "%d captures, %d textes, %d lieux et %d créatures vus."
+L.OPTIONS_FOOTER = "Les captures sont enregistrées par le jeu dans son dossier Screenshots. Le relevé de Sightseer, avec le lieu et le sujet de chaque capture, chaque texte, les joueurs rencontrés et vos échanges avec eux, est dans WTF/Account/<compte>/SavedVariables/Sightseer.lua, écrit quand vous vous déconnectez ou tapez /reload. Tapez /sightseer help pour les commandes."
+
+L.SUMMARY = "%d captures, %d textes, %d messages ; %d lieux, %d créatures et %d joueurs rencontrés."
 
 -- Commands
 L.HELP = "Commandes : /sightseer (options), /sightseer shot (une capture sans interface), /sightseer status, /sightseer on | off, /sightseer forget places | creatures | all (les reprendre), /sightseer debug."

@@ -17,8 +17,12 @@ Screenshots of places and creatures are taken **without the interface**: Sightse
 
 Sightseer copies, word for word, every conversation, quest text, book and letter, and optionally what characters say aloud near you, with the speaker, the place and the time.
 
+## Your companions, remembered
+
+Sightseer keeps every player you group with, target or talk to: when and where you first met, their class, race, level and guild, along with the recent allies of the social window, your friends and your Battle.net friends. It also copies your exchanges with them, nearby, in group, raid or instance, and in private. Public channels and the guild are left out.
+
 ## Your record
 
-Everything is kept in `WTF/Account/<account>/SavedVariables/Sightseer.lua`: for each screenshot, what it shows and where it was taken; for each text, who said it and where. Perfect to write your adventures, draw them, or remember them.
+Everything is kept in `WTF/Account/<account>/SavedVariables/Sightseer.lua`: for each screenshot, what it shows and where it was taken; for each text, who said it and where; every player met and every exchange with them. Perfect to write your adventures, draw them, or remember them.
 
 Made for **World of Warcraft: Forever**. English and French.
